@@ -1,18 +1,34 @@
+import ProductOverviewPage from "./client/productOverviewPage";
+import { Route, Routes } from "react-router-dom";
+import ProductPage from "./client/productPage";
+import Header from "../components/header";
+
+
+
 export default function HomePage() {
-  return (
-    <div style={{ textAlign: "center", padding: "50px" }}>
-      <h1>Welcome to My Website 🚀</h1>
-      <p>This is the home page of your application.</p>
-
-      <div style={{ marginTop: "30px" }}>
-        <button style={{ padding: "10px 20px", marginRight: "10px" }}>
-          Get Started
-        </button>
-
-        <button style={{ padding: "10px 20px" }}>
-          Learn More
-        </button>
-      </div>
-    </div>
-  );
+	return (
+		<div className="w-full h-screen  flex flex-col items-center">
+			<Header/>
+			<div className="w-full h-[calc(100vh-80px)]  flex flex-col items-center">
+				<Routes path="/*">
+				<Route
+						path="/"
+						element={
+							<>
+								<h1>jk</h1>
+							</>
+						}
+					/>
+					<Route path="/products" element={<ProductPage/>} />
+					<Route path="/about" element={<h1>About</h1>} />
+					<Route path="/contact" element={<h1>Contact</h1>} />
+				
+					{/* <Route path="/checkout" element={<CheckoutPage />} /> */}
+					{/* <Route path="/search" element={<SearchProductPage />} /> */}
+					<Route path="/overview/:id" element={<ProductOverviewPage />} />
+					<Route path="/*" element={<h1>404 Not Found</h1>} />
+				</Routes>
+			</div>
+		</div>
+	);
 }

@@ -1,47 +1,37 @@
-import { useState } from "react";
+import { useState } from "react"
+import mediaUpload from "../utils/mediaUpload"
 
 export default function TestPage(){
+    const [image , setImage]=useState(null)
 
-    const [count,setCount]=useState(0)
-    const [state,setState]=useState("passed")
+    
+        
+   
+    function fileUpload(){
+      mediaUpload(image).then(
+        (res)=>{
+            console.log(res)
+        } 
+      ).catch(
+      (res)=>{
+        console.log(res)
+      }
+      )
+}    
+
     return(
-       
-        <div className="w-full h-screen  flex justify-center items-center flex flex-col">
-            <div className="w-[350px] h-[250px]  flex  flex-col justify-center items-center gap-6 shadow">
-                <button  onClick={
-                        ()=>{
-                    setCount(count-1)
-                        }
-                  }className="bg-blue-300 w-[80px] h-[40px] text-white font-bold text-center justify-center items-center text-[25px] ">-</button>
-                <span>{count}</span>
-                 <button 
-                     onClick={
-                        ()=>{
-                            setCount(count+1)
-                        }
-                    }className="bg-blue-300 w-[80px] h-[40px] text-white font-bold text-center justify-center items-center text-[25px] ">+</button>
-            </div>
+        <div className="w-full h-screen flex justify-center  items-center">
+            <input type="file" className="file-input file-input-bordered w-full max-w-xs"
+            onChange={(e)=>{
 
-           <div className="w-[350px] h-[250px]  flex   justify-center items-center gap-6 shadow ">
-            <span>
-               {state}
-            </span>
-            <div  className="flex gap-4">
-            <button className="bg-amber-400 m-[20px] "
-            onClick={()=>{
-                setState("passed")
-            }}>
-                passed</button>
 
-            <button className="bg-amber-400 "
-                  onClick={()=>{
-                setState("failed")
-            }}>
-            
-            failed</button>
-           </div>
-        </div>
+                setImage(e.target.files[0])
+
+            }}/>
+            <button onClick={fileUpload} className="bg-green-700 text-white font-bold py-2 px-4 rounded">upload</button>
         </div>
     )
+    
+    
   
-}
+}  
